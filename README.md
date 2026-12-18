@@ -254,7 +254,7 @@ uvicorn src.api.app:app --host 0.0.0.0 --port 8000
 - `pytest`: **50개 테스트 통과** (청커, 토크나이저, 검색기, 리랭커, 가드레일, 파이프라인, FastAPI `TestClient`로 `/`, `/health`, `/ask`, `/ingest`, `/metrics` 검증 포함)
 - 평가 스크립트: 4개 모드 × 43문항 실행 후 `results/evaluation_summary.json` 생성, `validate_readme.py` 통과
 - 실제 서버 기동: `uvicorn`을 띄워 `GET /`(200, 17,914바이트 HTML), `GET /health`, `POST /ask`(정상·거절·차단), `POST /ingest`(93청크 재적재), `GET /metrics`(요청 카운터 증가)를 HTTP 요청으로 확인
-- GitHub 푸시: 공개 저장소 `https://github.com/dayundahi2/fintech-hybrid-rag-api-`의 `main` 브랜치에 44개 파일 푸시 완료. GitHub App 토큰의 `workflows` 권한 제한으로 워크플로 파일만 `.github/ci.yml.template`로 포함했으며, GitHub Actions는 아직 실행 전입니다. 저장소 웹 화면에서 `.github/ci.yml.template`을 `.github/workflows/ci.yml`로 추가하면 CI가 돌기 시작합니다.
+- GitHub 푸시: 공개 저장소 `https://github.com/dayundahi2/fintech-hybrid-rag-api-`의 `main` 브랜치에 45개 파일 푸시 완료. GitHub App 토큰의 `workflows` 권한 제한으로 워크플로 파일만 `.github/ci.yml.template`로 포함했으며, GitHub Actions는 아직 실행 전입니다. 저장소 웹 화면에서 `.github/ci.yml.template`을 `.github/workflows/ci.yml`로 추가하면 CI가 돌기 시작합니다.
 
 ```bash
 # 테스트 범위 요약
