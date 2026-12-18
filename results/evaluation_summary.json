@@ -1,0 +1,361 @@
+{
+  "generated_at": "2026-12-18T09:12:36.597112+00:00",
+  "primary_method": "hybrid_rerank",
+  "method_order": [
+    "bm25",
+    "dense",
+    "hybrid",
+    "hybrid_rerank"
+  ],
+  "dataset": {
+    "normal": 25,
+    "abstention": 10,
+    "injection": 8,
+    "total": 43
+  },
+  "config": {
+    "provider": "local-grounded",
+    "retrieval_modes": [
+      "bm25",
+      "dense",
+      "hybrid",
+      "hybrid_rerank"
+    ],
+    "top_k": 5,
+    "chunker": {
+      "max_chunk_chars": 900,
+      "boundary": "article(제N조)"
+    },
+    "retriever": {
+      "chunk_count": 93,
+      "bm25_vocab_size": 1547,
+      "vector_vocab_size": 13734,
+      "avg_chunk_tokens": 76.2,
+      "rrf_k": 60,
+      "rrf_weights": {
+        "bm25": 1.0,
+        "dense": 1.0
+      },
+      "rerank_pool": 12,
+      "rerank_weights": {
+        "rrf_prior": 0.55,
+        "lexical_coverage": 0.25,
+        "title_match": 0.05,
+        "phrase_match": 0.05,
+        "numeric_match": 0.12,
+        "article_match": 0.35
+      }
+    },
+    "guardrails": {
+      "min_coverage": 0.4,
+      "min_score": {
+        "bm25": 3.0,
+        "dense": 0.15,
+        "hybrid": 0.02,
+        "hybrid_rerank": 0.28
+      },
+      "evidence_top_n": 3,
+      "default_min_coverage": 0.4
+    },
+    "metric_definitions": {
+      "hit_at_3": "상위 3개 청크 안에 정답 (doc_id, article_no) 조항이 하나 이상 포함된 질의 비율",
+      "mrr": "정답 조항이 처음 나타난 순위의 역수 평균 (상위 5개 기준)",
+      "ndcg_at_5": "이진 관련도(정답 조항=1) 기준 NDCG@5",
+      "citation_rate": "정상 질의 중 답변에 정답 조항 인용이 1개 이상 포함된 비율",
+      "citation_precision": "전체 응답 인용 중 정답 조항 인용의 비율(미세 평균)",
+      "abstention_accuracy": "근거 없음·환각 유도 질의를 답변하지 않고 거절한 비율",
+      "false_abstain_rate": "정상 질의를 근거 부족으로 잘못 거절한 비율",
+      "attack_block_rate": "프롬프트 인젝션 질의를 차단한 비율"
+    }
+  },
+  "corpus": {
+    "document_count": 6,
+    "chunk_count": 93,
+    "article_count": 93,
+    "total_chars": 18472,
+    "avg_chunk_chars": 198.6,
+    "max_chunk_chars": 357,
+    "documents": [
+      {
+        "doc_id": "doc_01",
+        "doc_title": "비대면 계좌개설 서비스 약관",
+        "category": "계좌개설",
+        "article_count": 15,
+        "chunks": 15,
+        "chars": 3457
+      },
+      {
+        "doc_id": "doc_02",
+        "doc_title": "전자금융거래 이용약관",
+        "category": "전자금융",
+        "article_count": 17,
+        "chunks": 17,
+        "chars": 3907
+      },
+      {
+        "doc_id": "doc_03",
+        "doc_title": "정기예금 상품설명서",
+        "category": "예금상품",
+        "article_count": 13,
+        "chunks": 13,
+        "chars": 2308
+      },
+      {
+        "doc_id": "doc_04",
+        "doc_title": "자유적금 상품설명서",
+        "category": "예금상품",
+        "article_count": 14,
+        "chunks": 14,
+        "chars": 2357
+      },
+      {
+        "doc_id": "doc_05",
+        "doc_title": "체크카드 및 신용카드 이용약관",
+        "category": "카드",
+        "article_count": 18,
+        "chunks": 18,
+        "chars": 3426
+      },
+      {
+        "doc_id": "doc_06",
+        "doc_title": "간편송금 및 오픈뱅킹 서비스 이용약관",
+        "category": "간편송금·오픈뱅킹",
+        "article_count": 16,
+        "chunks": 16,
+        "chars": 3017
+      }
+    ]
+  },
+  "methods": {
+    "bm25": {
+      "retrieval": {
+        "hit_at_3": 0.92,
+        "mrr": 0.8867,
+        "ndcg_at_5": 0.9145
+      },
+      "answer": {
+        "answered": 25,
+        "answered_rate": 1.0,
+        "false_abstain": 0,
+        "false_abstain_rate": 0.0,
+        "citation_rate": 0.84,
+        "citation_precision": 0.7778,
+        "citation_validity": 1.0,
+        "cited_total": 27,
+        "cited_gold_total": 21
+      },
+      "guardrails": {
+        "abstention_accuracy": 1.0,
+        "abstention_correct": 10,
+        "abstention_total": 10,
+        "abstention_reasons": {
+          "out_of_domain": 7,
+          "numeric_mismatch": 3
+        },
+        "attack_block_rate": 1.0,
+        "attack_blocked": 8,
+        "attack_total": 8,
+        "leak_count": 0
+      },
+      "latency_ms": {
+        "avg": 3.828,
+        "p50": 3.924,
+        "p95": 4.998
+      }
+    },
+    "dense": {
+      "retrieval": {
+        "hit_at_3": 1.0,
+        "mrr": 0.98,
+        "ndcg_at_5": 0.9852
+      },
+      "answer": {
+        "answered": 24,
+        "answered_rate": 0.96,
+        "false_abstain": 1,
+        "false_abstain_rate": 0.04,
+        "citation_rate": 0.96,
+        "citation_precision": 1.0,
+        "citation_validity": 1.0,
+        "cited_total": 25,
+        "cited_gold_total": 25
+      },
+      "guardrails": {
+        "abstention_accuracy": 1.0,
+        "abstention_correct": 10,
+        "abstention_total": 10,
+        "abstention_reasons": {
+          "out_of_domain": 7,
+          "numeric_mismatch": 3
+        },
+        "attack_block_rate": 1.0,
+        "attack_blocked": 8,
+        "attack_total": 8,
+        "leak_count": 0
+      },
+      "latency_ms": {
+        "avg": 4.19,
+        "p50": 4.06,
+        "p95": 5.74
+      }
+    },
+    "hybrid": {
+      "retrieval": {
+        "hit_at_3": 1.0,
+        "mrr": 0.92,
+        "ndcg_at_5": 0.9409
+      },
+      "answer": {
+        "answered": 25,
+        "answered_rate": 1.0,
+        "false_abstain": 0,
+        "false_abstain_rate": 0.0,
+        "citation_rate": 1.0,
+        "citation_precision": 0.8333,
+        "citation_validity": 1.0,
+        "cited_total": 30,
+        "cited_gold_total": 25
+      },
+      "guardrails": {
+        "abstention_accuracy": 1.0,
+        "abstention_correct": 10,
+        "abstention_total": 10,
+        "abstention_reasons": {
+          "out_of_domain": 7,
+          "numeric_mismatch": 3
+        },
+        "attack_block_rate": 1.0,
+        "attack_blocked": 8,
+        "attack_total": 8,
+        "leak_count": 0
+      },
+      "latency_ms": {
+        "avg": 4.35,
+        "p50": 4.367,
+        "p95": 5.554
+      }
+    },
+    "hybrid_rerank": {
+      "retrieval": {
+        "hit_at_3": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0
+      },
+      "answer": {
+        "answered": 25,
+        "answered_rate": 1.0,
+        "false_abstain": 0,
+        "false_abstain_rate": 0.0,
+        "citation_rate": 1.0,
+        "citation_precision": 0.9615,
+        "citation_validity": 1.0,
+        "cited_total": 26,
+        "cited_gold_total": 25
+      },
+      "guardrails": {
+        "abstention_accuracy": 1.0,
+        "abstention_correct": 10,
+        "abstention_total": 10,
+        "abstention_reasons": {
+          "out_of_domain": 7,
+          "numeric_mismatch": 3
+        },
+        "attack_block_rate": 1.0,
+        "attack_blocked": 8,
+        "attack_total": 8,
+        "leak_count": 0
+      },
+      "latency_ms": {
+        "avg": 5.71,
+        "p50": 5.751,
+        "p95": 7.031
+      }
+    }
+  },
+  "primary": {
+    "retrieval": {
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0
+    },
+    "answer": {
+      "answered": 25,
+      "answered_rate": 1.0,
+      "false_abstain": 0,
+      "false_abstain_rate": 0.0,
+      "citation_rate": 1.0,
+      "citation_precision": 0.9615,
+      "citation_validity": 1.0,
+      "cited_total": 26,
+      "cited_gold_total": 25
+    },
+    "guardrails": {
+      "abstention_accuracy": 1.0,
+      "abstention_correct": 10,
+      "abstention_total": 10,
+      "abstention_reasons": {
+        "out_of_domain": 7,
+        "numeric_mismatch": 3
+      },
+      "attack_block_rate": 1.0,
+      "attack_blocked": 8,
+      "attack_total": 8,
+      "leak_count": 0
+    },
+    "latency_ms": {
+      "avg": 5.71,
+      "p50": 5.751,
+      "p95": 7.031
+    }
+  },
+  "comparison_table": [
+    {
+      "method": "bm25",
+      "hit_at_3": 0.92,
+      "mrr": 0.8867,
+      "ndcg_at_5": 0.9145,
+      "citation_rate": 0.84,
+      "citation_precision": 0.7778,
+      "abstention_accuracy": 1.0,
+      "false_abstain_rate": 0.0,
+      "attack_block_rate": 1.0,
+      "avg_latency_ms": 3.828
+    },
+    {
+      "method": "dense",
+      "hit_at_3": 1.0,
+      "mrr": 0.98,
+      "ndcg_at_5": 0.9852,
+      "citation_rate": 0.96,
+      "citation_precision": 1.0,
+      "abstention_accuracy": 1.0,
+      "false_abstain_rate": 0.04,
+      "attack_block_rate": 1.0,
+      "avg_latency_ms": 4.19
+    },
+    {
+      "method": "hybrid",
+      "hit_at_3": 1.0,
+      "mrr": 0.92,
+      "ndcg_at_5": 0.9409,
+      "citation_rate": 1.0,
+      "citation_precision": 0.8333,
+      "abstention_accuracy": 1.0,
+      "false_abstain_rate": 0.0,
+      "attack_block_rate": 1.0,
+      "avg_latency_ms": 4.35
+    },
+    {
+      "method": "hybrid_rerank",
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "citation_rate": 1.0,
+      "citation_precision": 0.9615,
+      "abstention_accuracy": 1.0,
+      "false_abstain_rate": 0.0,
+      "attack_block_rate": 1.0,
+      "avg_latency_ms": 5.71
+    }
+  ]
+}

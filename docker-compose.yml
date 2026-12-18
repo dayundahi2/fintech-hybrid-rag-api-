@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fintech-hybrid-rag-api:latest
+    container_name: fintech-hybrid-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      CORPUS_DIR: /app/data/corpus
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-hybrid_rerank}
+      TOP_K: ${TOP_K:-5}
+      MIN_COVERAGE: ${MIN_COVERAGE:-0.40}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-30}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).getcode() == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
