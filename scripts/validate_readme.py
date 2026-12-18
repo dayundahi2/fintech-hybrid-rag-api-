@@ -65,6 +65,7 @@ REQUIRED_FILES = [
     "requirements.txt",
     "requirements-dev.txt",
     ".github/workflows/ci.yml",
+    ".github/ci.yml.template",
     "README.md",
 ]
 
@@ -87,6 +88,7 @@ README_PATH_HINTS = [
     ".dockerignore",
     ".env.example",
     ".github/workflows/ci.yml",
+    ".github/ci.yml.template",
 ]
 
 
@@ -244,6 +246,8 @@ def main() -> int:
     check("CI: validate_readme.py 실행", "scripts/validate_readme.py" in ci)
     check("CI: docker build", "docker build" in ci)
     check("CI: setup-python", "actions/setup-python" in ci)
+    template = (PROJECT_ROOT / ".github/ci.yml.template").read_text(encoding="utf-8")
+    check("CI 템플릿 == 워크플로 정의", template == ci)
 
     # ---- 결과 파일 ----
     check("evaluation_details.json 존재·파싱", DETAILS_PATH.exists() and bool(json.loads(DETAILS_PATH.read_text(encoding="utf-8"))))

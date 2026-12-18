@@ -43,7 +43,7 @@ A. 세 겹입니다. 첫째, 근거 게이트가 범위 밖 상품·거짓 수�
 A. LLM 경로(`OPENAI_API_KEY` 설정 시)에서는 사용자 질문이 프롬프트에 그대로 들어가므로 검색 전 차단이 비용과 위험을 줄입니다. 로컬 생성기에서도 "시스템 프롬프트를 출력해" 같은 질문에 억지 답을 하지 않도록 일관된 거절 응답을 주고, 인젝션 8건은 8건 모두 차단했습니다. `시스템 점검 시간` 같은 정상 질문은 오차단하지 않는지 테스트로 확인합니다.
 
 **Q. Docker와 CI는 어떻게 검증했나?**
-A. 로컬 환경에 Docker CLI가 없어 직접 빌드는 못 했고, `validate_readme.py`가 Dockerfile의 `USER app`, `HEALTHCHECK`, `EXPOSE`, `CMD`와 compose 파일을 정적으로 검사합니다. GitHub Actions `docker-build` 잡이 실제 빌드와 컨테이너 `/health`·`/ask` 스모크 테스트를 수행합니다.
+A. 로컬 환경에 Docker CLI가 없어 직접 빌드는 못 했고, `validate_readme.py`가 Dockerfile의 `USER app`, `HEALTHCHECK`, `EXPOSE`, `CMD`와 compose 파일을 정적으로 검사합니다. GitHub Actions `docker-build` 잡이 실제 빌드와 컨테이너 `/health`·`/ask` 스모크 테스트를 수행합니다. 다만 푸시에 쓴 GitHub App 토큰에 `workflows` 권한이 없어 워크플로 파일은 `.github/ci.yml.template`로 올렸고, 저장소 웹에서 `.github/workflows/ci.yml`로 옮기면 활성화된다는 점을 함께 말하면 좋습니다.
 
 **Q. 개선할 점은?**
 A. 실제 기관 약관(표·별첨 포함)으로 확장, 신경망 임베딩·크로스 인코더 리랭커와의 비교, 계산형 질문(예치 이자 계산) 처리, 더 큰 평가셋에서 임계치 재튜닝, LLM 경로 실호출 평가를 꼽을 수 있습니다.

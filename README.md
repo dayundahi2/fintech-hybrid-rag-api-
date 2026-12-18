@@ -7,7 +7,7 @@
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-50%20passed-0A7E3E)
 ![Offline](https://img.shields.io/badge/LLM%20API%20key-not%20required-6B4EFF)
-[![CI](https://github.com/dayundahi2/fintech-hybrid-rag-api/actions/workflows/ci.yml/badge.svg)](https://github.com/dayundahi2/fintech-hybrid-rag-api/actions/workflows/ci.yml)
+![CI](https://img.shields.io/badge/CI-workflow%20ready%20(.github%2Fci.yml.template)-2088FF?logo=githubactions&logoColor=white)
 
 **요약**
 
@@ -222,11 +222,13 @@ curl -s http://localhost:8000/health
 
 주요 환경변수(`.env.example` 참고): `LLM_PROVIDER`(`auto`/`local`/`openai`), `OPENAI_API_KEY`, `OPENAI_BASE_URL`, `OPENAI_MODEL`, `CORPUS_DIR`, `RETRIEVAL_MODE`, `TOP_K`, `RERANK_POOL`, `MAX_CHUNK_CHARS`, `MIN_COVERAGE`, `REQUEST_TIMEOUT`.
 
-참고로 이 프로젝트를 만든 로컬 작업 환경에는 Docker CLI가 없어 직접 `docker build`를 실행하지 못했습니다. 대신 `scripts/validate_readme.py`가 `Dockerfile`의 비루트 `USER`·`HEALTHCHECK`·`EXPOSE`·`CMD`와 compose 파일을 정적으로 검사하고, GitHub Actions의 `docker-build` 잡이 실제 이미지 빌드와 컨테이너 `/health`·`/ask` 스모크 테스트를 수행합니다.
+참고로 이 프로젝트를 만든 로컬 작업 환경에는 Docker CLI가 없어 직접 `docker build`를 실행하지 못했습니다. 대신 `scripts/validate_readme.py`가 `Dockerfile`의 비루트 `USER`·`HEALTHCHECK`·`EXPOSE`·`CMD`와 compose 파일을 정적으로 검사하고, CI 워크플로를 활성화하면 `docker-build` 잡이 실제 이미지 빌드와 컨테이너 `/health`·`/ask` 스모크 테스트를 수행합니다.
 
 ## 9. CI/CD
 
-`.github/workflows/ci.yml`은 `main` 푸시와 풀 리퀘스트마다 두 잡을 돌립니다.
+워크플로 정의는 `.github/workflows/ci.yml`에 있고, 동일한 내용을 저장소에는 `.github/ci.yml.template`로 함께 올려 두었습니다. 이 저장소를 푸시할 때 사용한 GitHub App 연결 토큰에 `workflows` 권한이 없어 GitHub가 `.github/workflows/` 경로의 파일 생성을 거부했기 때문입니다. GitHub 웹에서 `.github/ci.yml.template` 내용을 `.github/workflows/ci.yml`로 추가하면(또는 파일 이름을 옮기면) 저장소의 GitHub Actions가 바로 활성화됩니다.
+
+워크플로는 `main` 푸시와 풀 리퀘스트마다 두 잡을 돌립니다.
 
 1. **`test-and-evaluate`**: Python 3.12 설치 → `pip install -r requirements-dev.txt` → `python -m pytest -q` → `python scripts/evaluate_rag.py` → `python scripts/validate_readme.py` → 결과 파일 아티팩트 업로드
 2. **`docker-build`**: `docker build -t fintech-hybrid-rag-api:ci .` → 컨테이너 실행 → `/health` 200 확인 → `/ask`로 정기예금 36개월 최고 금리 질문을 보내 `[정기예금 상품설명서 제3조]` 인용 확인 → 컨테이너 정리
@@ -252,6 +254,7 @@ uvicorn src.api.app:app --host 0.0.0.0 --port 8000
 - `pytest`: **50개 테스트 통과** (청커, 토크나이저, 검색기, 리랭커, 가드레일, 파이프라인, FastAPI `TestClient`로 `/`, `/health`, `/ask`, `/ingest`, `/metrics` 검증 포함)
 - 평가 스크립트: 4개 모드 × 43문항 실행 후 `results/evaluation_summary.json` 생성, `validate_readme.py` 통과
 - 실제 서버 기동: `uvicorn`을 띄워 `GET /`(200, 17,914바이트 HTML), `GET /health`, `POST /ask`(정상·거절·차단), `POST /ingest`(93청크 재적재), `GET /metrics`(요청 카운터 증가)를 HTTP 요청으로 확인
+- GitHub 푸시: 공개 저장소 `https://github.com/dayundahi2/fintech-hybrid-rag-api-`의 `main` 브랜치에 44개 파일 푸시 완료. GitHub App 토큰의 `workflows` 권한 제한으로 워크플로 파일만 `.github/ci.yml.template`로 포함했으며, GitHub Actions는 아직 실행 전입니다. 저장소 웹 화면에서 `.github/ci.yml.template`을 `.github/workflows/ci.yml`로 추가하면 CI가 돌기 시작합니다.
 
 ```bash
 # 테스트 범위 요약
@@ -303,7 +306,9 @@ fintech-hybrid-rag-api/
 ├── .env.example
 ├── requirements.txt
 ├── requirements-dev.txt
-├── .github/workflows/ci.yml             # pytest + evaluate + validate + docker build
+├── .github/
+│   ├── workflows/ci.yml                 # 로컬 워크플로 정의 (pytest + evaluate + validate + docker build)
+│   └── ci.yml.template                  # 원격 저장소에 올린 동일 내용 (GitHub 웹에서 workflows/ci.yml로 옮기면 활성화)
 └── README.md
 ```
 
